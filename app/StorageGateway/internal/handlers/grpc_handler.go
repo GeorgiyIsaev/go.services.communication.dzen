@@ -13,15 +13,19 @@ import (
 
 type GRPCStorageHandler struct {
 	pb.UnimplementedStorageGatewayServer
-	svc    StorageService
-	logger *slog.Logger
+	svc          StorageService
+	maxRangeDays int
+	logger       *slog.Logger
 }
 
-func NewGRPCStorageHandler(svc StorageService, logger *slog.Logger) *GRPCStorageHandler {
+func NewGRPCStorageHandler(svc StorageService, maxRangeDays int, logger *slog.Logger) *GRPCStorageHandler {
+	if maxRangeDays <= 0 {
+		maxRangeDays = 366
+	}
 	if logger == nil {
 		logger = slog.Default()
 	}
-	return &GRPCStorageHandler{svc: svc, logger: logger}
+	return &GRPCStorageHandler{svc: svc, maxRangeDays: maxRangeDays, logger: logger}
 }
 
 func (h *GRPCStorageHandler) GetAuthors(ctx context.Context, req *pb.GetAuthorsRequest) (*pb.GetAuthorsResponse, error) {
@@ -54,6 +58,10 @@ func (h *GRPCStorageHandler) GetStatsRange(ctx context.Context, req *pb.GetStats
 	}
 	if from.After(to) {
 		return nil, status.Error(codes.InvalidArgument, "from_date must not be after to_date")
+	}
+	if days := int(to.Sub(from).Hours()/24) + 1; days > h.maxRangeDays {
+		return nil, status.Errorf(codes.InvalidArgument,
+			"date range too long: %d days, maximum %d", days, h.maxRangeDays)
 	}
 
 	statsByDate, err := h.svc.GetStatsRange(ctx, from, to)

@@ -76,7 +76,7 @@ func run(appLogger *slog.Logger) error {
 	}()
 
 	// --- gRPC Сервер (для ClickDashboard) ---
-	grpcHandler := handlers.NewGRPCStorageHandler(svc, appLogger)
+	grpcHandler := handlers.NewGRPCStorageHandler(svc, cfg.GRPC.MaxStatsRangeDays, appLogger)
 	grpcSrv := grpc.NewServer(
 		grpc.ChainUnaryInterceptor(
 			middleware.GRPCRequestID(),
@@ -92,7 +92,9 @@ func run(appLogger *slog.Logger) error {
 			errCh <- err
 			return
 		}
-		appLogger.Info("StorageGateway gRPC started", "port", cfg.GRPC.Port)
+		appLogger.Info("StorageGateway gRPC started",
+			"port", cfg.GRPC.Port,
+			"max_stats_range_days", cfg.GRPC.MaxStatsRangeDays)
 		if err := grpcSrv.Serve(lis); err != nil && !errors.Is(err, grpc.ErrServerStopped) {
 			errCh <- err
 		}

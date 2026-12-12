@@ -14,6 +14,9 @@ type HTTP struct {
 }
 type GRPC struct {
 	Port string
+
+	// MaxStatsRangeDays — максимальная длина диапазона GetStatsRange в днях.
+	MaxStatsRangeDays int
 }
 
 type DB struct {
@@ -43,12 +46,19 @@ func Load() *Config {
 		log.Printf(".env not loaded (%v), using environment variables", err)
 	}
 
+	maxStatsRangeDays := getEnvInt("STORAGE_GATEWAY_MAX_STATS_RANGE_DAYS", 366)
+	if maxStatsRangeDays <= 0 {
+		log.Printf("config: STORAGE_GATEWAY_MAX_STATS_RANGE_DAYS must be > 0, using default 366")
+		maxStatsRangeDays = 366
+	}
+
 	return &Config{
 		HTTP: HTTP{
 			Port: getEnv("STORAGE_GATEWAY_PORT", "8084"),
 		},
 		GRPC: GRPC{
-			Port: getEnv("STORAGE_GATEWAY_GRPC_PORT", "9084"),
+			Port:              getEnv("STORAGE_GATEWAY_GRPC_PORT", "9084"),
+			MaxStatsRangeDays: maxStatsRangeDays,
 		},
 		DB: DB{
 			Host:     getEnv("DB_HOST", "localhost"),

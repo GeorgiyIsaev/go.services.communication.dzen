@@ -16,8 +16,10 @@ import (
 	"go.services.communication.dzen/app/StorageGateway/pkg/pb"
 )
 
+const testMaxRangeDays = 366
+
 func newTestGRPCHandler(svc StorageService) *GRPCStorageHandler {
-	return NewGRPCStorageHandler(svc, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	return NewGRPCStorageHandler(svc, testMaxRangeDays, slog.New(slog.NewTextHandler(io.Discard, nil)))
 }
 
 func TestGRPC_GetAuthors_InternalErrorDoesNotLeak(t *testing.T) {
@@ -93,6 +95,20 @@ func TestGRPC_GetStatsRange(t *testing.T) {
 			from:     "2025-01-12",
 			to:       "2025-01-10",
 			wantCode: codes.InvalidArgument,
+		},
+		{
+			name:        "range too long",
+			from:        "2020-01-01",
+			to:          "2025-01-01",
+			wantCode:    codes.InvalidArgument,
+			wantSvcCall: false,
+		},
+		{
+			name:        "range at limit",
+			from:        "2024-01-01",
+			to:          "2024-12-31",
+			wantCode:    codes.OK,
+			wantSvcCall: true,
 		},
 		{
 			name:        "service internal error",
