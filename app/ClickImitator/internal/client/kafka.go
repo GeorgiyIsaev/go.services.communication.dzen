@@ -96,7 +96,6 @@ func VerifyTopicExists(ctx context.Context, brokers []string, topic string, logg
 			continue
 		}
 
-		//ID лидеров партиций
 		leaders := make(map[int]struct{}, len(partitions))
 		for _, p := range partitions {
 			leaders[p.Leader.ID] = struct{}{}
