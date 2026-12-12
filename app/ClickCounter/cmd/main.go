@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"os"
@@ -47,9 +48,19 @@ func run(appLogger *slog.Logger) error {
 	consumer := service.NewConsumer(cfg.Kafka, tracker, appLogger)
 	defer consumer.Close()
 
+	errCh := make(chan error, 2)
+
 	go func() {
 		if err := consumer.Run(ctx); err != nil {
+			// Отмена контекста — штатная остановка, остальное — фатально:
+			// без чтения Kafka сервис жил бы вхолостую. Выходим, чтобы
+			// restart: unless-stopped перезапустил контейнер.
+			if ctx.Err() != nil {
+				appLogger.Info("consumer stopped", "err", err)
+				return
+			}
 			appLogger.Error("consumer stopped", "err", err)
+			errCh <- fmt.Errorf("consumer: %w", err)
 		}
 	}()
 
@@ -78,7 +89,6 @@ func run(appLogger *slog.Logger) error {
 		IdleTimeout:       cfg.HTTP.IdleTimeout,
 	}
 
-	errCh := make(chan error, 1)
 	go func() {
 		appLogger.Info("ClickCounter started",
 			"port", cfg.HTTP.Port,
