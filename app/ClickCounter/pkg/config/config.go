@@ -25,7 +25,7 @@ type HTTP struct {
 type Kafka struct {
 	Brokers        []string
 	Topic          string
-	ReadRetryDelay time.Duration // Одиночная задержка для чтения из топика
+	ReadRetryDelay time.Duration
 }
 
 // Gateway — параметры HTTP-клиента к StorageGateway.

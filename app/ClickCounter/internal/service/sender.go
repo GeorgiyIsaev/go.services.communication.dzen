@@ -13,8 +13,8 @@ import (
 )
 
 var (
-	ErrFlushExhausted  = errors.New("flush retries exhausted")   //ретраи исчерпаны
-	ErrFlushInProgress = errors.New("flush already in progress") //Уже идет flush
+	ErrFlushExhausted  = errors.New("flush retries exhausted")
+	ErrFlushInProgress = errors.New("flush already in progress")
 )
 
 // StorageGatewayClient — интерфейс отправки в StorageGateway.
@@ -55,7 +55,6 @@ func NewSender(tracker *Tracker, client StorageGatewayClient, logger *slog.Logge
 	}
 }
 
-// SendNow ручной flush (POST /flush)
 func (s *Sender) SendNow(ctx context.Context, date time.Time) error {
 	if !s.flushMu.TryLock() {
 		return ErrFlushInProgress
@@ -141,7 +140,6 @@ func (s *Sender) runPending() {
 	}
 }
 
-// flushWithSchedule ретраии по конфигу 1m 2m 4m 8m
 func (s *Sender) flushWithSchedule(ctx context.Context, date time.Time) error {
 	if ctx.Err() != nil {
 		return ctx.Err()

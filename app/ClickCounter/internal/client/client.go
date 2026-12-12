@@ -35,7 +35,6 @@ func NewStorageGatewayClient(baseURL string, timeout time.Duration) *StorageGate
 	return &StorageGatewayClient{
 		baseURL: baseURL,
 		http: &http.Client{
-			// Timeout на ОДИН запрос. Общее время ретраев контролируется в sender.
 			Timeout: timeout,
 		},
 	}

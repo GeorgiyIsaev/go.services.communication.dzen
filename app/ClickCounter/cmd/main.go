@@ -52,9 +52,7 @@ func run(appLogger *slog.Logger) error {
 
 	go func() {
 		if err := consumer.Run(ctx); err != nil {
-			// Отмена контекста — штатная остановка, остальное — фатально:
-			// без чтения Kafka сервис жил бы вхолостую. Выходим, чтобы
-			// restart: unless-stopped перезапустил контейнер.
+			// Отмена контекста — штатная остановка
 			if ctx.Err() != nil {
 				appLogger.Info("consumer stopped", "err", err)
 				return
@@ -67,7 +65,6 @@ func run(appLogger *slog.Logger) error {
 	// 5. Scheduler — отправка в 00:05 и 01:05 UTC.
 	go service.RunScheduler(ctx, sender, appLogger, cfg.Scheduler)
 
-	// 5a. Cleanup — очистка старых дней раз в сутки в 00:00 UTC.
 	go service.RunCleanup(ctx, tracker, appLogger)
 
 	// 6. HTTP-сервер.

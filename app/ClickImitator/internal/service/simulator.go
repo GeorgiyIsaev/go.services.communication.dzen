@@ -38,7 +38,6 @@ func (s *Simulator) Run(ctx context.Context) error {
 
 	err := s.strategy.Run(ctx, s.sender, s.cfg)
 
-	// Отмена контекста
 	if ctx.Err() != nil {
 		s.logger.Info("simulation interrupted")
 		return nil

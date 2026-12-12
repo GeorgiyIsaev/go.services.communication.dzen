@@ -40,12 +40,10 @@ func (h *StatsHandler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /healthz", h.Health)
 }
 
-// utcYesterday возвращает дату «вчера» по UTC (полночь)
 func utcYesterday() time.Time {
 	return time.Now().UTC().AddDate(0, 0, -1)
 }
 
-// utcToday возвращает дату «сегодня» по UTC (полночь)
 func utcToday() time.Time {
 	return time.Now().UTC()
 }
