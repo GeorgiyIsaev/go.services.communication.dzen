@@ -17,15 +17,15 @@ type Server struct {
 
 // Gateway — подключение к StorageGateway (gRPC-контракт).
 type Gateway struct {
-	Addr    string        // host:port,
+	Addr    string
 	Timeout time.Duration // таймаут на один RPC
 }
 
 // Projection — параметры in-memory проекции
 type Projection struct {
 	MaxDays            int
-	RefreshInterval    time.Duration   //период для рефреш
-	StartupRetryDelays []time.Duration //список с ретраями
+	RefreshInterval    time.Duration
+	StartupRetryDelays []time.Duration
 }
 
 type Config struct {

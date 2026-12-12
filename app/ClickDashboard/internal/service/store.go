@@ -7,7 +7,6 @@ import (
 	"go.services.communication.dzen/app/ClickDashboard/internal/domain"
 )
 
-// Snapshot — проекция.
 type Snapshot struct {
 	Dates   []string           // по убыванию (свежая слева)
 	Authors []domain.AuthorRow // отсортированы по ID, Clicks выровнены с Dates
@@ -15,7 +14,7 @@ type Snapshot struct {
 	BuiltAt time.Time
 }
 
-// Slice возвращает view на первые days дней.
+// Slice возвращает view на первые дни.
 func (s *Snapshot) Slice(days int) *domain.StatsMatrix {
 	if days < 1 {
 		days = 1

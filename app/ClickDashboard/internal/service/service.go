@@ -243,7 +243,7 @@ func resolveAuthors(
 	return ids, byID
 }
 
-// buildRows собирает строки таблицы дашборда в порядке ids:
+// buildRows собирает строки таблицы дашборда в порядке ids
 func buildRows(
 	ids []int64,
 	byID map[int64]domain.Author,
