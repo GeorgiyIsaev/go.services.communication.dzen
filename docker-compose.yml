@@ -132,6 +132,7 @@ services:
       STORAGE_GATEWAY_PORT: 8084
       STORAGE_GATEWAY_GRPC_PORT: 9084
       STORAGE_GATEWAY_MIGRATIONS_PATH: file:///app/migrations
+      STORAGE_GATEWAY_MAX_STATS_RANGE_DAYS: 366
     ports:
       - "8084:8084"    # HTTP
       - "9084:9084"    # gRPC

@@ -76,11 +76,11 @@ func Load() *Config {
 		},
 		Random: Random{
 			AuthorIDStart:        getEnvInt64("CLICK_IMITATOR_AUTHOR_ID_START", 1),
-			AuthorIDEnd:          getEnvInt64("CLICK_IMITATOR_AUTHOR_ID_END", 20),
+			AuthorIDEnd:          getEnvInt64("CLICK_IMITATOR_AUTHOR_ID_END", 100),
 			ReaderIDStart:        getEnvInt64("CLICK_IMITATOR_READER_ID_START", 1),
 			ReaderIDEnd:          getEnvInt64("CLICK_IMITATOR_READER_ID_END", 1000),
-			MinReads:             getEnvInt("CLICK_IMITATOR_MIN_READS", 10),
-			MaxReads:             getEnvInt("CLICK_IMITATOR_MAX_READS", 100),
+			MinReads:             getEnvInt("CLICK_IMITATOR_MIN_READS", 5),
+			MaxReads:             getEnvInt("CLICK_IMITATOR_MAX_READS", 20),
 			DelayBetweenReadsSec: getEnvInt("CLICK_IMITATOR_DELAY_BETWEEN_READS_SEC", 0),
 		},
 		Scenario: Scenario{
