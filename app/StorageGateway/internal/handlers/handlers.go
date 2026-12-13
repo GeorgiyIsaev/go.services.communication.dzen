@@ -12,7 +12,6 @@ import (
 	"go.services.communication.dzen/app/StorageGateway/internal/service"
 )
 
-// StorageService - интерфейс сервиса
 type StorageService interface {
 	SaveStats(ctx context.Context, stats []domain.AuthorStats, date time.Time) error
 	GetDashboardData(ctx context.Context, date time.Time) ([]domain.AuthorStats, error)
@@ -98,7 +97,6 @@ func (h *StorageHandler) SaveStats(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// GET /dashboard?date=2006-01-02 — отдаёт данные для ClickDashboard.
 func (h *StorageHandler) GetDashboardData(w http.ResponseWriter, r *http.Request) {
 	dateParam := r.URL.Query().Get("date")
 	if dateParam == "" {

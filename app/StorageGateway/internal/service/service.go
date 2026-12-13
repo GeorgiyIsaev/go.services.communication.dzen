@@ -15,7 +15,6 @@ var (
 	ErrDateInFuture = errors.New("invalid date: date cannot be in the future")
 )
 
-// StatsRepository - интерфейс репозитория
 type StatsRepository interface {
 	UpsertStats(ctx context.Context, date time.Time, stats []domain.AuthorStats) error
 	GetStatsByDate(ctx context.Context, date time.Time) ([]domain.AuthorStats, error)
@@ -23,7 +22,6 @@ type StatsRepository interface {
 	GetStatsRange(ctx context.Context, from, to time.Time) (map[string][]domain.AuthorStats, error)
 }
 
-// StorageService — конкретная реализация бизнес-слоя.
 type StorageService struct {
 	repo StatsRepository
 	now  func() time.Time
