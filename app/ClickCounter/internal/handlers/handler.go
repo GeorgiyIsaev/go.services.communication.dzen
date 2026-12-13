@@ -48,20 +48,16 @@ func utcToday() time.Time {
 	return time.Now().UTC()
 }
 
-// --- Flush ---
-
-// FlushYesterday отправляет в StorageGateway накопленные данные за вчера (UTC)
 func (h *StatsHandler) FlushYesterday(w http.ResponseWriter, r *http.Request) {
 	h.flushDate(w, r, utcYesterday())
 }
 
-// FlushToday — то же для сегодня (UTC)
 func (h *StatsHandler) FlushToday(w http.ResponseWriter, r *http.Request) {
 	h.flushDate(w, r, utcToday())
 }
 
 func (h *StatsHandler) flushDate(w http.ResponseWriter, r *http.Request, date time.Time) {
-	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), 35*time.Second)
 	defer cancel()
 
 	h.logger.InfoContext(r.Context(), "manual flush requested",
@@ -74,9 +70,9 @@ func (h *StatsHandler) flushDate(w http.ResponseWriter, r *http.Request, date ti
 			writeError(w, http.StatusServiceUnavailable, "flush already in progress")
 			return
 		}
-		h.logger.ErrorContext(r.Context(), "manual flush failed, retrying in background",
+		h.logger.ErrorContext(r.Context(), "manual flush failed",
 			"date", date.Format("2006-01-02"), "err", err)
-		writeError(w, http.StatusInternalServerError, "flush failed, retrying in background")
+		writeError(w, http.StatusBadGateway, "failed to send stats to storage gateway, try again later")
 		return
 	}
 

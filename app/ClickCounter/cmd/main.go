@@ -40,11 +40,9 @@ func run(appLogger *slog.Logger) error {
 	// 2. HTTP-клиент к StorageGateway.
 	sgClient := client.NewStorageGatewayClient(cfg.Gateway.URL, cfg.Gateway.Timeout)
 
-	// 3. Sender — отправка с ретраями.
-	sender := service.NewSender(tracker, sgClient, appLogger, cfg.Retries)
-	defer sender.Shutdown()
+	sender := service.NewSender(tracker, sgClient, appLogger)
 
-	// 4. Kafka-консьюмер (без группы, читаем с начала).
+	// 3. Kafka-консьюмер (без группы, читаем с начала).
 	consumer := service.NewConsumer(cfg.Kafka, tracker, appLogger)
 	defer consumer.Close()
 
@@ -62,12 +60,12 @@ func run(appLogger *slog.Logger) error {
 		}
 	}()
 
-	// 5. Scheduler — отправка в 00:05 и 01:05 UTC.
+	// 4. Scheduler — отправка в 00:05 и 01:05 UTC.
 	go service.RunScheduler(ctx, sender, appLogger, cfg.Scheduler)
 
 	go service.RunCleanup(ctx, tracker, appLogger)
 
-	// 6. HTTP-сервер.
+	// 5. HTTP-сервер.
 	mux := http.NewServeMux()
 	h := handlers.NewStatsHandler(sender, tracker, appLogger)
 	h.RegisterRoutes(mux)

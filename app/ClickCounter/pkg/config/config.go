@@ -34,21 +34,18 @@ type Gateway struct {
 	Timeout time.Duration
 }
 
-type Retries struct {
-	Delays []time.Duration
-}
-
 // Scheduler — моменты ежедневной отправки. Hours: [0, 1] → 00:05 и 01:05 UTC.
+// RetryDelays — паузы между попытками отправки в шлюз.
 type Scheduler struct {
-	Hours  []int
-	Minute int
+	Hours       []int
+	Minute      int
+	RetryDelays []time.Duration
 }
 
 type Config struct {
 	HTTP      HTTP
 	Kafka     Kafka
 	Gateway   Gateway
-	Retries   Retries
 	Scheduler Scheduler
 }
 
@@ -76,13 +73,12 @@ func Load() *Config {
 			URL:     getEnv("CLICK_COUNTER_STORAGE_GATEWAY_URL", "http://localhost:8084"),
 			Timeout: getEnvDuration("CLICK_COUNTER_STORAGE_GATEWAY_TIMEOUT", 10*time.Second),
 		},
-		Retries: Retries{
-			Delays: getEnvDurationSlice("CLICK_COUNTER_FLUSH_RETRY_DELAYS",
-				[]time.Duration{1 * time.Minute, 2 * time.Minute, 4 * time.Minute, 8 * time.Minute}),
-		},
 		Scheduler: Scheduler{
 			Hours:  getEnvIntSlice("CLICK_COUNTER_SCHEDULER_HOURS", []int{0, 1}),
 			Minute: getEnvInt("CLICK_COUNTER_SCHEDULER_MINUTE", 5),
+			RetryDelays: getEnvDurationSlice("CLICK_COUNTER_SCHEDULER_RETRY_DELAYS", []time.Duration{
+				time.Minute, 2 * time.Minute, 4 * time.Minute, 8 * time.Minute,
+			}),
 		},
 	}
 }
@@ -146,6 +142,27 @@ func getEnvInt(key string, fallback int) int {
 	return n
 }
 
+func getEnvDurationSlice(key string, fallback []time.Duration) []time.Duration {
+	v, ok := os.LookupEnv(key)
+	if !ok || v == "" {
+		return fallback
+	}
+	parts := strings.Split(v, ",")
+	out := make([]time.Duration, 0, len(parts))
+	for _, p := range parts {
+		d, err := time.ParseDuration(strings.TrimSpace(p))
+		if err != nil {
+			log.Printf("config: invalid duration in %s=%q, using default %v", key, v, fallback)
+			return fallback
+		}
+		out = append(out, d)
+	}
+	if len(out) == 0 {
+		return fallback
+	}
+	return out
+}
+
 func getEnvDuration(key string, fallback time.Duration) time.Duration {
 	v, ok := os.LookupEnv(key)
 	if !ok || v == "" {
@@ -157,35 +174,4 @@ func getEnvDuration(key string, fallback time.Duration) time.Duration {
 		return fallback
 	}
 	return d
-}
-
-// getEnvDurationSlice парсит список длительностей через запятую: "1m,2m,4m,8m".
-// Некорректный элемент или пустое значение → fallback целиком.
-func getEnvDurationSlice(key string, fallback []time.Duration) []time.Duration {
-	v, ok := os.LookupEnv(key)
-	if !ok || v == "" {
-		return fallback
-	}
-	parts := strings.Split(v, ",")
-	out := make([]time.Duration, 0, len(parts))
-	for _, p := range parts {
-		p = strings.TrimSpace(p)
-		if p == "" {
-			continue
-		}
-		d, err := time.ParseDuration(p)
-		if err != nil {
-			log.Printf("config: invalid duration in %s=%q, using default %v", key, v, fallback)
-			return fallback
-		}
-		if d <= 0 {
-			log.Printf("config: non-positive duration in %s=%q, using default %v", key, v, fallback)
-			return fallback
-		}
-		out = append(out, d)
-	}
-	if len(out) == 0 {
-		return fallback
-	}
-	return out
 }

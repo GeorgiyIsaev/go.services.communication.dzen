@@ -8,9 +8,6 @@ import (
 	"go.services.communication.dzen/app/ClickCounter/pkg/config"
 )
 
-// RunScheduler раз в сутки в каждый из cfg.Hours:cfg.Minute UTC
-// запускает асинхронную отправку данных за вчера.
-// Возвращается при отмене ctx.
 func RunScheduler(ctx context.Context, sender *Sender, logger *slog.Logger, cfg config.Scheduler) {
 	logger.Info("scheduler started",
 		"hours", cfg.Hours, "minute", cfg.Minute)
@@ -27,12 +24,27 @@ func RunScheduler(ctx context.Context, sender *Sender, logger *slog.Logger, cfg 
 			logger.Info("scheduler stopped")
 			return
 		case <-time.After(wait):
-			// Отправляем данные за вчера (в UTC).
 			date := time.Now().UTC().AddDate(0, 0, -1)
 			logger.Info("scheduler: firing", "date", date.Format("2006-01-02"))
-			sender.SendAsync(date)
+
+			sendCtx, cancel := context.WithTimeout(ctx, sendTimeout(cfg.RetryDelays))
+			err := sender.SendWithRetry(sendCtx, date, cfg.RetryDelays)
+			cancel()
+			if err != nil {
+				logger.Error("scheduler: flush failed",
+					"date", date.Format("2006-01-02"), "err", err)
+			}
 		}
 	}
+}
+
+// sendTimeout покрывает все паузы между попытками плюс минуту на каждую попытку.
+func sendTimeout(delays []time.Duration) time.Duration {
+	total := time.Duration(0)
+	for _, d := range delays {
+		total += d
+	}
+	return total + time.Duration(len(delays)+1)*time.Minute
 }
 
 // RunCleanup раз в сутки в 00:06 UTC чистит Tracker от устаревших дней.

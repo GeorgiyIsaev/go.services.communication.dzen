@@ -164,14 +164,28 @@ func TestUntilNext(t *testing.T) {
 	}
 }
 
+// --- sendTimeout:
+func TestSendTimeout(t *testing.T) {
+	t.Parallel()
+
+	delays := []time.Duration{time.Minute, 2 * time.Minute, 4 * time.Minute, 8 * time.Minute}
+	got := sendTimeout(delays)
+	want := 15*time.Minute + 5*time.Minute
+	if got != want {
+		t.Errorf("sendTimeout(%v) = %v, want %v", delays, got, want)
+	}
+
+	if got := sendTimeout(nil); got != time.Minute {
+		t.Errorf("sendTimeout(nil) = %v, want %v", got, time.Minute)
+	}
+}
+
 // --- helpers для RunScheduler ---
 
 func testLogger() *slog.Logger {
 	return slog.New(slog.NewTextHandler(io.Discard, nil))
 }
 
-// noopClient — клиент, который ничего не делает. Используется, чтобы собрать
-// настоящий *Sender без реального HTTP.
 type noopClient struct{}
 
 func (noopClient) SendStats(context.Context, time.Time, []domain.AuthorStat) error {
@@ -179,11 +193,7 @@ func (noopClient) SendStats(context.Context, time.Time, []domain.AuthorStat) err
 }
 
 func newTestSenderForScheduler() *Sender {
-	tracker := NewTracker()
-	cfg := config.Retries{
-		Delays: []time.Duration{5 * time.Millisecond},
-	}
-	return NewSender(tracker, noopClient{}, testLogger(), cfg)
+	return NewSender(NewTracker(), noopClient{}, testLogger())
 }
 
 // --- RunScheduler ---
@@ -192,7 +202,6 @@ func TestRunScheduler_StopsOnContextCancel(t *testing.T) {
 	t.Parallel()
 
 	sender := newTestSenderForScheduler()
-	defer sender.Shutdown()
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -221,7 +230,6 @@ func TestRunScheduler_AlreadyCancelledContext(t *testing.T) {
 	t.Parallel()
 
 	sender := newTestSenderForScheduler()
-	defer sender.Shutdown()
 
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel() // сразу отменяем
@@ -249,7 +257,6 @@ func TestRunScheduler_EmptyHoursStillStopsOnCancel(t *testing.T) {
 	t.Parallel()
 
 	sender := newTestSenderForScheduler()
-	defer sender.Shutdown()
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
