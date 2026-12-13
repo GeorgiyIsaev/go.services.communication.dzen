@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.0
-// source: app/ClickDashboard/proto/storagegateway.proto
+// source: app/StorageGateway/proto/storagegateway.proto
 
 package pb
 
@@ -29,7 +29,7 @@ type GetAuthorsRequest struct {
 
 func (x *GetAuthorsRequest) Reset() {
 	*x = GetAuthorsRequest{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[0]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -41,7 +41,7 @@ func (x *GetAuthorsRequest) String() string {
 func (*GetAuthorsRequest) ProtoMessage() {}
 
 func (x *GetAuthorsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[0]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -54,7 +54,7 @@ func (x *GetAuthorsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAuthorsRequest.ProtoReflect.Descriptor instead.
 func (*GetAuthorsRequest) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{0}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{0}
 }
 
 type Author struct {
@@ -69,7 +69,7 @@ type Author struct {
 
 func (x *Author) Reset() {
 	*x = Author{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[1]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -81,7 +81,7 @@ func (x *Author) String() string {
 func (*Author) ProtoMessage() {}
 
 func (x *Author) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[1]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -94,7 +94,7 @@ func (x *Author) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Author.ProtoReflect.Descriptor instead.
 func (*Author) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{1}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Author) GetId() int64 {
@@ -134,7 +134,7 @@ type GetAuthorsResponse struct {
 
 func (x *GetAuthorsResponse) Reset() {
 	*x = GetAuthorsResponse{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[2]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -146,7 +146,7 @@ func (x *GetAuthorsResponse) String() string {
 func (*GetAuthorsResponse) ProtoMessage() {}
 
 func (x *GetAuthorsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[2]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -159,7 +159,7 @@ func (x *GetAuthorsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAuthorsResponse.ProtoReflect.Descriptor instead.
 func (*GetAuthorsResponse) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{2}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetAuthorsResponse) GetAuthors() []*Author {
@@ -179,7 +179,7 @@ type GetStatsRangeRequest struct {
 
 func (x *GetStatsRangeRequest) Reset() {
 	*x = GetStatsRangeRequest{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[3]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -191,7 +191,7 @@ func (x *GetStatsRangeRequest) String() string {
 func (*GetStatsRangeRequest) ProtoMessage() {}
 
 func (x *GetStatsRangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[3]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -204,7 +204,7 @@ func (x *GetStatsRangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStatsRangeRequest.ProtoReflect.Descriptor instead.
 func (*GetStatsRangeRequest) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{3}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetStatsRangeRequest) GetFromDate() string {
@@ -231,7 +231,7 @@ type AuthorStats struct {
 
 func (x *AuthorStats) Reset() {
 	*x = AuthorStats{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[4]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -243,7 +243,7 @@ func (x *AuthorStats) String() string {
 func (*AuthorStats) ProtoMessage() {}
 
 func (x *AuthorStats) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[4]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -256,7 +256,7 @@ func (x *AuthorStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorStats.ProtoReflect.Descriptor instead.
 func (*AuthorStats) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{4}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *AuthorStats) GetAuthorId() int64 {
@@ -283,7 +283,7 @@ type DailyStats struct {
 
 func (x *DailyStats) Reset() {
 	*x = DailyStats{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[5]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -295,7 +295,7 @@ func (x *DailyStats) String() string {
 func (*DailyStats) ProtoMessage() {}
 
 func (x *DailyStats) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[5]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -308,7 +308,7 @@ func (x *DailyStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DailyStats.ProtoReflect.Descriptor instead.
 func (*DailyStats) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{5}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DailyStats) GetDate() string {
@@ -334,7 +334,7 @@ type GetStatsRangeResponse struct {
 
 func (x *GetStatsRangeResponse) Reset() {
 	*x = GetStatsRangeResponse{}
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[6]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -346,7 +346,7 @@ func (x *GetStatsRangeResponse) String() string {
 func (*GetStatsRangeResponse) ProtoMessage() {}
 
 func (x *GetStatsRangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_ClickDashboard_proto_storagegateway_proto_msgTypes[6]
+	mi := &file_app_StorageGateway_proto_storagegateway_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -359,7 +359,7 @@ func (x *GetStatsRangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStatsRangeResponse.ProtoReflect.Descriptor instead.
 func (*GetStatsRangeResponse) Descriptor() ([]byte, []int) {
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP(), []int{6}
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetStatsRangeResponse) GetDays() []*DailyStats {
@@ -369,11 +369,11 @@ func (x *GetStatsRangeResponse) GetDays() []*DailyStats {
 	return nil
 }
 
-var File_app_ClickDashboard_proto_storagegateway_proto protoreflect.FileDescriptor
+var File_app_StorageGateway_proto_storagegateway_proto protoreflect.FileDescriptor
 
-const file_app_ClickDashboard_proto_storagegateway_proto_rawDesc = "" +
+const file_app_StorageGateway_proto_storagegateway_proto_rawDesc = "" +
 	"\n" +
-	"-app/ClickDashboard/proto/storagegateway.proto\x12\x11storagegateway.v1\"\x13\n" +
+	"-app/StorageGateway/proto/storagegateway.proto\x12\x11storagegateway.v1\"\x13\n" +
 	"\x11GetAuthorsRequest\"j\n" +
 	"\x06Author\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1d\n" +
@@ -398,22 +398,22 @@ const file_app_ClickDashboard_proto_storagegateway_proto_rawDesc = "" +
 	"\x0eStorageGateway\x12Y\n" +
 	"\n" +
 	"GetAuthors\x12$.storagegateway.v1.GetAuthorsRequest\x1a%.storagegateway.v1.GetAuthorsResponse\x12b\n" +
-	"\rGetStatsRange\x12'.storagegateway.v1.GetStatsRangeRequest\x1a(.storagegateway.v1.GetStatsRangeResponseB=Z;go.services.communication.dzen/app/ClickDashboard/pkg/pb;pbb\x06proto3"
+	"\rGetStatsRange\x12'.storagegateway.v1.GetStatsRangeRequest\x1a(.storagegateway.v1.GetStatsRangeResponseB=Z;go.services.communication.dzen/app/StorageGateway/pkg/pb;pbb\x06proto3"
 
 var (
-	file_app_ClickDashboard_proto_storagegateway_proto_rawDescOnce sync.Once
-	file_app_ClickDashboard_proto_storagegateway_proto_rawDescData []byte
+	file_app_StorageGateway_proto_storagegateway_proto_rawDescOnce sync.Once
+	file_app_StorageGateway_proto_storagegateway_proto_rawDescData []byte
 )
 
-func file_app_ClickDashboard_proto_storagegateway_proto_rawDescGZIP() []byte {
-	file_app_ClickDashboard_proto_storagegateway_proto_rawDescOnce.Do(func() {
-		file_app_ClickDashboard_proto_storagegateway_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_ClickDashboard_proto_storagegateway_proto_rawDesc), len(file_app_ClickDashboard_proto_storagegateway_proto_rawDesc)))
+func file_app_StorageGateway_proto_storagegateway_proto_rawDescGZIP() []byte {
+	file_app_StorageGateway_proto_storagegateway_proto_rawDescOnce.Do(func() {
+		file_app_StorageGateway_proto_storagegateway_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_app_StorageGateway_proto_storagegateway_proto_rawDesc), len(file_app_StorageGateway_proto_storagegateway_proto_rawDesc)))
 	})
-	return file_app_ClickDashboard_proto_storagegateway_proto_rawDescData
+	return file_app_StorageGateway_proto_storagegateway_proto_rawDescData
 }
 
-var file_app_ClickDashboard_proto_storagegateway_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_app_ClickDashboard_proto_storagegateway_proto_goTypes = []any{
+var file_app_StorageGateway_proto_storagegateway_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_app_StorageGateway_proto_storagegateway_proto_goTypes = []any{
 	(*GetAuthorsRequest)(nil),     // 0: storagegateway.v1.GetAuthorsRequest
 	(*Author)(nil),                // 1: storagegateway.v1.Author
 	(*GetAuthorsResponse)(nil),    // 2: storagegateway.v1.GetAuthorsResponse
@@ -422,7 +422,7 @@ var file_app_ClickDashboard_proto_storagegateway_proto_goTypes = []any{
 	(*DailyStats)(nil),            // 5: storagegateway.v1.DailyStats
 	(*GetStatsRangeResponse)(nil), // 6: storagegateway.v1.GetStatsRangeResponse
 }
-var file_app_ClickDashboard_proto_storagegateway_proto_depIdxs = []int32{
+var file_app_StorageGateway_proto_storagegateway_proto_depIdxs = []int32{
 	1, // 0: storagegateway.v1.GetAuthorsResponse.authors:type_name -> storagegateway.v1.Author
 	4, // 1: storagegateway.v1.DailyStats.stats:type_name -> storagegateway.v1.AuthorStats
 	5, // 2: storagegateway.v1.GetStatsRangeResponse.days:type_name -> storagegateway.v1.DailyStats
@@ -437,26 +437,26 @@ var file_app_ClickDashboard_proto_storagegateway_proto_depIdxs = []int32{
 	0, // [0:3] is the sub-list for field type_name
 }
 
-func init() { file_app_ClickDashboard_proto_storagegateway_proto_init() }
-func file_app_ClickDashboard_proto_storagegateway_proto_init() {
-	if File_app_ClickDashboard_proto_storagegateway_proto != nil {
+func init() { file_app_StorageGateway_proto_storagegateway_proto_init() }
+func file_app_StorageGateway_proto_storagegateway_proto_init() {
+	if File_app_StorageGateway_proto_storagegateway_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_ClickDashboard_proto_storagegateway_proto_rawDesc), len(file_app_ClickDashboard_proto_storagegateway_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_StorageGateway_proto_storagegateway_proto_rawDesc), len(file_app_StorageGateway_proto_storagegateway_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_app_ClickDashboard_proto_storagegateway_proto_goTypes,
-		DependencyIndexes: file_app_ClickDashboard_proto_storagegateway_proto_depIdxs,
-		MessageInfos:      file_app_ClickDashboard_proto_storagegateway_proto_msgTypes,
+		GoTypes:           file_app_StorageGateway_proto_storagegateway_proto_goTypes,
+		DependencyIndexes: file_app_StorageGateway_proto_storagegateway_proto_depIdxs,
+		MessageInfos:      file_app_StorageGateway_proto_storagegateway_proto_msgTypes,
 	}.Build()
-	File_app_ClickDashboard_proto_storagegateway_proto = out.File
-	file_app_ClickDashboard_proto_storagegateway_proto_goTypes = nil
-	file_app_ClickDashboard_proto_storagegateway_proto_depIdxs = nil
+	File_app_StorageGateway_proto_storagegateway_proto = out.File
+	file_app_StorageGateway_proto_storagegateway_proto_goTypes = nil
+	file_app_StorageGateway_proto_storagegateway_proto_depIdxs = nil
 }

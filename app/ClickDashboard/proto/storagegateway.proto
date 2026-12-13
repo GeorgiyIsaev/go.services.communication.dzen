@@ -3,7 +3,7 @@
 //   protoc --go_out=. --go_opt=module=go.services.communication.dzen --go-grpc_out=. --go-grpc_opt=module=go.services.communication.dzen app/ClickDashboard/proto/storagegateway.proto
 
 // Требуются плагины: protoc-gen-go, protoc-gen-go-grpc.
-// Сгенерированный пакет: internal/pb (pb.NewStorageGatewayClient).
+// Сгенерированный пакет: app/ClickDashboard/pkg/pb (pb.NewStorageGatewayClient).
 
 syntax = "proto3";
 

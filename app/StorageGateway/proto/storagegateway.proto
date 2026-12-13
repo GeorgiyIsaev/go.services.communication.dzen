@@ -3,7 +3,7 @@ syntax = "proto3";
 
 package storagegateway.v1;
 
-option go_package = "go.services.communication.dzen/app/ClickDashboard/pkg/pb;pb";
+option go_package = "go.services.communication.dzen/app/StorageGateway/pkg/pb;pb";
 
 service StorageGateway {
   // Список авторов (справочник).

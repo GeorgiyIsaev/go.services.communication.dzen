@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v7.36.0
-// source: app/ClickDashboard/proto/storagegateway.proto
+// source: app/StorageGateway/proto/storagegateway.proto
 
 package pb
 
@@ -161,5 +161,5 @@ var StorageGateway_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "app/ClickDashboard/proto/storagegateway.proto",
+	Metadata: "app/StorageGateway/proto/storagegateway.proto",
 }
